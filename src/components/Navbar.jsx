@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Sun, Moon } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import BurgerMenu from './BurgerMenu'
+import logo from '../assets/images/logo.png'
 
 const navLinks = [
   { path: '/', label: 'Accueil' },
@@ -60,7 +61,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center group">
             <img
-              src="/src/assets/images/logo.png"
+              src={logo}
               alt="Me Gusto"
               className="transition-all duration-300 group-hover:opacity-80"
               style={{

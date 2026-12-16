@@ -130,21 +130,24 @@ export default function About() {
           scrollTrigger: { trigger: ctaRef.current, start: 'top 90%', toggleActions: 'play none none none' }
         }
       )
+
+      // ── Parallaxe douce sur les images au scroll
+      gsap.to(img1Ref.current, {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: { trigger: img1Ref.current, start: 'top bottom', end: 'bottom top', scrub: true }
+      })
+      gsap.to(img2Ref.current, {
+        yPercent: -8,
+        ease: 'none',
+        scrollTrigger: { trigger: img2Ref.current, start: 'top bottom', end: 'bottom top', scrub: true }
+      })
     })
 
-    // ── Parallaxe douce sur les images au scroll
-    gsap.to(img1Ref.current, {
-      yPercent: -12,
-      ease: 'none',
-      scrollTrigger: { trigger: img1Ref.current, start: 'top bottom', end: 'bottom top', scrub: true }
-    })
-    gsap.to(img2Ref.current, {
-      yPercent: -8,
-      ease: 'none',
-      scrollTrigger: { trigger: img2Ref.current, start: 'top bottom', end: 'bottom top', scrub: true }
-    })
-
-    return () => ctx.revert()
+    return () => {
+      heroTl.kill()
+      ctx.revert()
+    }
   }, [])
 
   return (
@@ -160,7 +163,7 @@ export default function About() {
           borderBottom: '1px solid var(--border-color)',
         }}
       >
-        <div className="max-w-6xl mx-auto" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'end' }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-end">
 
           {/* Titre clip-reveal */}
           <div>
@@ -169,13 +172,13 @@ export default function About() {
             </p>
             <div style={{ overflow: 'hidden' }}>
               <h1 ref={line1Ref} className="font-display italic font-bold"
-                style={{ color: 'var(--text-primary)', fontSize: 'clamp(2rem, 3.5vw, 3rem)', lineHeight: 1.05, display: 'block' }}>
+                style={{ color: 'var(--text-primary)', fontSize: 'clamp(2.2rem, 6vw, 3rem)', lineHeight: 1.05, display: 'block' }}>
                 Une obsession.
               </h1>
             </div>
             <div style={{ overflow: 'hidden' }}>
               <h1 ref={line2Ref} className="font-display italic font-bold"
-                style={{ color: 'var(--accent)', fontSize: 'clamp(2rem, 3.5vw, 3rem)', lineHeight: 1.1, display: 'block' }}>
+                style={{ color: 'var(--accent)', fontSize: 'clamp(2.2rem, 6vw, 3rem)', lineHeight: 1.1, display: 'block' }}>
                 La pasta box.
               </h1>
             </div>
@@ -191,8 +194,8 @@ export default function About() {
       </div>
 
       {/* ══ 2. SECTION SPLIT — texte + images 3D ══ */}
-      <div className="px-6 py-24" style={{ borderBottom: '1px solid var(--border-color)' }}>
-        <div className="max-w-6xl mx-auto" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center' }}>
+      <div className="px-6 py-16 md:py-24" style={{ borderBottom: '1px solid var(--border-color)' }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
 
           {/* Texte */}
           <div ref={textBlockRef}>
@@ -215,37 +218,44 @@ export default function About() {
           </div>
 
           {/* Images 3D */}
-          <div style={{ position: 'relative', height: 480, perspective: 1000 }}>
-            <div ref={img1Ref} style={{
-              position: 'absolute', top: 0, right: 0,
-              width: '78%', height: 300,
-              borderRadius: 20, overflow: 'hidden',
-              boxShadow: '0 32px 80px rgba(0,0,0,0.15)',
-              willChange: 'transform',
-            }}>
+          <div className="relative h-[400px] md:h-[480px]" style={{ perspective: 1000 }}>
+            <div
+              ref={img1Ref}
+              className="absolute top-0 right-0 w-[78%] h-[240px] md:h-[300px]"
+              style={{
+                borderRadius: 20, overflow: 'hidden',
+                boxShadow: '0 32px 80px rgba(0,0,0,0.15)',
+                willChange: 'transform',
+              }}
+            >
               <img src={about1} alt="Me Gusto" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(200,101,27,0.08) 0%, transparent 60%)' }} />
             </div>
 
-            <div ref={img2Ref} style={{
-              position: 'absolute', bottom: 0, left: 0,
-              width: '62%', height: 230,
-              borderRadius: 20, overflow: 'hidden',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.18)',
-              border: '4px solid var(--bg-primary)',
-              willChange: 'transform',
-            }}>
+            <div
+              ref={img2Ref}
+              className="absolute bottom-0 left-0 w-[62%] h-[180px] md:h-[230px]"
+              style={{
+                borderRadius: 20, overflow: 'hidden',
+                boxShadow: '0 24px 60px rgba(0,0,0,0.18)',
+                border: '4px solid var(--bg-primary)',
+                willChange: 'transform',
+              }}
+            >
               <img src={about2} alt="Préparation" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
 
             {/* Badge animé */}
-            <div ref={badgeRef} style={{
-              position: 'absolute', bottom: 155, right: 16,
-              background: 'var(--accent)',
-              borderRadius: 16, padding: '12px 18px',
-              boxShadow: '0 12px 30px rgba(200,101,27,0.45)',
-              zIndex: 10, willChange: 'transform',
-            }}>
+            <div
+              ref={badgeRef}
+              className="absolute right-3 md:right-4 bottom-[120px] md:bottom-[155px]"
+              style={{
+                background: 'var(--accent)',
+                borderRadius: 16, padding: '12px 18px',
+                boxShadow: '0 12px 30px rgba(200,101,27,0.45)',
+                zIndex: 10, willChange: 'transform',
+              }}
+            >
               <p className="font-mono" style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)', marginBottom: 2 }}>Fait à la</p>
               <p className="font-display italic font-bold" style={{ color: '#fff', fontSize: '1.1rem' }}>commande</p>
             </div>
@@ -254,10 +264,10 @@ export default function About() {
       </div>
 
       {/* ══ 3. VALEURS — lignes animées ══ */}
-      <div style={{ padding: '80px 0', borderBottom: '1px solid var(--border-color)' }}>
+      <div className="py-14 md:py-20" style={{ borderBottom: '1px solid var(--border-color)' }}>
         <div className="max-w-6xl mx-auto px-6">
 
-          <div ref={valTitleRef} style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 56 }}>
+          <div ref={valTitleRef} className="flex items-end justify-between mb-8 md:mb-14">
             <h2 className="font-display italic font-bold"
               style={{ color: 'var(--text-primary)', fontSize: 'clamp(2rem, 4vw, 3.2rem)', lineHeight: 1.1 }}>
               Ce qui nous<br /><span style={{ color: 'var(--accent)' }}>définit</span>
@@ -272,11 +282,8 @@ export default function About() {
               <div
                 key={v.title}
                 ref={el => (valuesRef.current[i] = el)}
+                className="grid grid-cols-[40px_1fr] md:grid-cols-[56px_170px_1fr] gap-x-4 md:gap-x-8 gap-y-2 items-center"
                 style={{
-                  display: 'grid',
-                  gridTemplateColumns: '56px 170px 1fr',
-                  alignItems: 'center',
-                  gap: 32,
                   padding: '30px 0',
                   position: 'relative',
                   cursor: 'default',
@@ -308,7 +315,7 @@ export default function About() {
                   </h3>
                 </div>
 
-                <p className="font-body text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.85 }}>
+                <p className="font-body text-sm col-span-2 md:col-span-1" style={{ color: 'var(--text-secondary)', lineHeight: 1.85 }}>
                   {v.description}
                 </p>
               </div>
@@ -321,29 +328,35 @@ export default function About() {
 
       {/* ══ 4. CTA split ══ */}
       <div ref={ctaRef} style={{ willChange: 'transform' }}>
-        <div className="max-w-6xl mx-auto" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: 280 }}>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2" style={{ minHeight: 280 }}>
 
-          <div style={{
-            background: 'var(--accent)', padding: '56px 48px',
-            display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          }}>
+          <div
+            className="px-6 py-10 md:px-12 md:py-14"
+            style={{
+              background: 'var(--accent)',
+              display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 32,
+            }}
+          >
             <p className="font-mono text-[10px] uppercase tracking-[0.3em]" style={{ color: 'rgba(255,255,255,0.5)' }}>
               — Prêt à goûter ?
             </p>
             <h2 className="font-display italic font-bold"
-              style={{ color: '#fff', fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', lineHeight: 1.1 }}>
+              style={{ color: '#fff', fontSize: 'clamp(1.8rem, 5vw, 3rem)', lineHeight: 1.1 }}>
               3 adresses.<br />Une seule<br />obsession.
             </h2>
           </div>
 
-          <div style={{
-            padding: '56px 48px', borderLeft: '1px solid var(--border-color)',
-            display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-          }}>
+          <div
+            className="px-6 py-10 md:px-12 md:py-14 border-t md:border-t-0 md:border-l"
+            style={{
+              borderColor: 'var(--border-color)',
+              display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24,
+            }}
+          >
             <p className="font-body text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.9, maxWidth: 280 }}>
               Commandez sur WhatsApp ou venez directement dans l'une de nos adresses à Abidjan.
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 240 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 240, width: '100%' }}>
               <a
                 href={`https://wa.me/${menuData.restaurant.whatsapp}`}
                 target="_blank" rel="noopener noreferrer"

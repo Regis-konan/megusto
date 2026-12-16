@@ -5,7 +5,7 @@ import { WhatsAppInline } from './WhatsAppBtn'
 export default function Footer() {
   return (
     <footer
-      className="relative py-16 px-6 overflow-hidden"
+      className="relative py-12 md:py-16 px-6 overflow-hidden"
       style={{ backgroundColor: 'var(--color-stone)' }}
     >
       {/* Formes abstraites */}
@@ -18,7 +18,7 @@ export default function Footer() {
         style={{ backgroundColor: 'var(--color-ember-soft)' }}
       />
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[1px] opacity-[0.04] rotate-12"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] max-w-full h-[1px] opacity-[0.04] rotate-12"
         style={{ backgroundColor: 'var(--color-cream-dark)' }}
       />
 
@@ -39,7 +39,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex gap-8">
+        <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {['Carte', 'À propos', 'Contact'].map((label, i) => (
             <Link
               key={label}

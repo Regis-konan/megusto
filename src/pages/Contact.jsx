@@ -3,6 +3,50 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import menuData from '../data/menu.json'
 
+// Défini EN DEHORS de Contact pour que l'input ne perde pas le focus à chaque lettre
+function Field({ id, label, type = 'text', ph = '', form, setForm, errors, setErrors }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <label
+        htmlFor={id}
+        style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: 10,
+          letterSpacing: '0.25em',
+          textTransform: 'uppercase',
+          color: 'var(--text-secondary)',
+        }}
+      >
+        {label}
+      </label>
+      <input
+        id={id}
+        type={type}
+        value={form[id]}
+        placeholder={ph}
+        onChange={e => {
+          setForm(p => ({ ...p, [id]: e.target.value }))
+          setErrors(p => ({ ...p, [id]: false }))
+        }}
+        style={{
+          background: 'var(--bg-secondary, rgba(28,26,23,0.04))',
+          border: `1px solid ${errors[id] ? 'var(--accent)' : 'var(--border-color)'}`,
+          borderRadius: 2,
+          padding: '13px 16px',
+          fontFamily: 'var(--font-body)',
+          fontSize: 16, // 16px minimum : évite le zoom automatique sur iPhone
+          color: 'var(--text-primary)',
+          outline: 'none',
+          transition: 'border-color 0.25s',
+          width: '100%',
+        }}
+        onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
+        onBlur={e => (e.currentTarget.style.borderColor = errors[id] ? 'var(--accent)' : 'var(--border-color)')}
+      />
+    </div>
+  )
+}
+
 export default function Contact() {
   const heroRef = useRef(null)
   const [form, setForm] = useState({ name: '', phone: '', message: '' })
@@ -41,61 +85,24 @@ export default function Contact() {
     }, 4000)
   }
 
-  const Field = ({ id, label, type = 'text', ph = '' }) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <label
-        htmlFor={id}
-        style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          letterSpacing: '0.25em',
-          textTransform: 'uppercase',
-          color: 'var(--text-secondary)',
-        }}
-      >
-        {label}
-      </label>
-      <input
-        id={id}
-        type={type}
-        value={form[id]}
-        placeholder={ph}
-        onChange={e => { setForm(p => ({ ...p, [id]: e.target.value })); setErrors(p => ({ ...p, [id]: false })) }}
-        style={{
-          background: 'var(--bg-secondary, rgba(28,26,23,0.04))',
-          border: `1px solid ${errors[id] ? 'var(--accent)' : 'var(--border-color)'}`,
-          borderRadius: 2,
-          padding: '13px 16px',
-          fontFamily: 'var(--font-body)',
-          fontSize: 14,
-          color: 'var(--text-primary)',
-          outline: 'none',
-          transition: 'border-color 0.25s',
-          width: '100%',
-        }}
-        onFocus={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-        onBlur={e => (e.currentTarget.style.borderColor = errors[id] ? 'var(--accent)' : 'var(--border-color)')}
-      />
-    </div>
-  )
+  const fieldProps = { form, setForm, errors, setErrors }
 
   return (
     <div style={{ backgroundColor: 'var(--bg-primary)', minHeight: '100vh' }}>
 
       {/* ── HERO ── */}
       <div
+        className="px-6 pt-[120px] pb-14 md:pt-[140px] md:pb-[72px]"
         style={{
           background: 'var(--bg-primary)',
           borderBottom: '1px solid var(--border-color)',
-          paddingTop: 140,
-          paddingBottom: 72,
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        <span aria-hidden="true" style={{ position: 'absolute', left: 40, top: 60, fontFamily: 'var(--font-mono)', fontSize: 28, color: 'var(--accent)', opacity: 0.15, letterSpacing: -4 }}>{'›'.repeat(6)}</span>
-        <span aria-hidden="true" style={{ position: 'absolute', right: 40, bottom: 40, fontFamily: 'var(--font-mono)', fontSize: 28, color: 'var(--accent)', opacity: 0.15, letterSpacing: -4 }}>{'›'.repeat(6)}</span>
+        <span aria-hidden="true" className="hidden md:block" style={{ position: 'absolute', left: 40, top: 60, fontFamily: 'var(--font-mono)', fontSize: 28, color: 'var(--accent)', opacity: 0.15, letterSpacing: -4 }}>{'›'.repeat(6)}</span>
+        <span aria-hidden="true" className="hidden md:block" style={{ position: 'absolute', right: 40, bottom: 40, fontFamily: 'var(--font-mono)', fontSize: 28, color: 'var(--accent)', opacity: 0.15, letterSpacing: -4 }}>{'›'.repeat(6)}</span>
 
         <div ref={heroRef}>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 20 }}>
@@ -106,7 +113,7 @@ export default function Contact() {
               fontFamily: 'var(--font-display)',
               fontWeight: 700,
               fontStyle: 'italic',
-              fontSize: 'clamp(3.2rem, 7vw, 6rem)',
+              fontSize: 'clamp(2.6rem, 7vw, 6rem)',
               lineHeight: 1,
               color: 'var(--text-primary)',
               marginBottom: 24,
@@ -124,24 +131,24 @@ export default function Contact() {
       </div>
 
       {/* ── FORMULAIRE + CARTE INFOS ── */}
-      <div style={{ maxWidth: 1080, margin: '0 auto', padding: '72px 24px 0' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 28, alignItems: 'start' }}>
+      <div className="max-w-[1080px] mx-auto px-6 pt-12 md:pt-[72px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-7 items-start">
 
           {/* Formulaire */}
           <div
+            className="p-6 md:p-10"
             style={{
               background: 'var(--bg-primary)',
               border: '1px solid var(--border-color)',
               borderRadius: 4,
-              padding: '40px 36px',
             }}
           >
             <form onSubmit={handleSubmit} noValidate>
               <div style={{ marginBottom: 16 }}>
-                <Field id="phone" label="Téléphone" type="tel" ph="+225 07 00 00 00" />
+                <Field id="phone" label="Téléphone" type="tel" ph="+225 07 00 00 00" {...fieldProps} />
               </div>
               <div style={{ marginBottom: 16 }}>
-                <Field id="name" label="Prénom *" ph="Aya" />
+                <Field id="name" label="Prénom *" ph="Aya" {...fieldProps} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <label
@@ -162,7 +169,7 @@ export default function Contact() {
                     borderRadius: 2,
                     padding: '13px 16px',
                     fontFamily: 'var(--font-body)',
-                    fontSize: 14,
+                    fontSize: 16,
                     color: 'var(--text-primary)',
                     outline: 'none',
                     resize: 'none',
@@ -175,6 +182,7 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
+                className="w-full sm:w-auto"
                 style={{
                   marginTop: 24,
                   background: sent ? '#4A5D4E' : 'var(--accent)',
@@ -265,8 +273,8 @@ export default function Contact() {
       </div>
 
       {/* ── 3 CARTES CONTACT ── */}
-      <div style={{ maxWidth: 1080, margin: '40px auto 0', padding: '0 24px 80px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+      <div className="max-w-[1080px] mx-auto mt-10 px-6 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
           <div style={{ background: 'rgba(74,93,78,0.08)', border: '1px solid rgba(74,93,78,0.15)', borderRadius: 4, padding: '28px 24px' }}>
             <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(74,93,78,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>

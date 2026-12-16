@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { MapPin, Clock, ArrowUpRight, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import menuData from '../data/menu.json'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,21 +43,22 @@ export default function Addresses() {
   }, [])
 
   const active = addresses[activeIdx]
+  const waText = encodeURIComponent(`Bonjour Me Gusto ${active?.ville}, je voudrais commander !`)
 
   return (
     <section
       ref={sectionRef}
-      className="pt-4 pb-24 md:pt-4 md:pb-32 px-6"
+      className="pt-4 pb-20 md:pb-32 px-6"
       style={{ backgroundColor: 'var(--bg-primary)' }}
     >
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
-        <div className="mb-10">
+        <div className="mb-8 md:mb-10">
           <p ref={taglineRef} className="font-mono text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: 'var(--accent)' }}>
             — Nos adresses
           </p>
-          <h2 ref={headingRef} className="font-display italic font-bold leading-none" style={{ color: 'var(--text-primary)', fontSize: 'clamp(2.5rem, 6vw, 5rem)' }}>
+          <h2 ref={headingRef} className="font-display italic font-bold leading-none" style={{ color: 'var(--text-primary)', fontSize: 'clamp(2.3rem, 6vw, 5rem)' }}>
             Où nous<br />
             <span style={{ color: 'var(--accent)' }}>trouver</span>
           </h2>
@@ -72,7 +73,7 @@ export default function Addresses() {
               <button
                 key={addr.id}
                 onClick={() => setActiveIdx(i)}
-                className="group text-left py-6 px-0 transition-all duration-300 flex items-center gap-4"
+                className="group text-left py-5 md:py-6 px-0 transition-all duration-300 flex items-center gap-4"
                 style={{ borderBottom: '1px solid var(--border-color)' }}
               >
                 {/* Indicateur */}
@@ -91,7 +92,7 @@ export default function Addresses() {
                   >
                     {addr.ville}
                   </h3>
-                  <div className="flex items-center gap-3 mt-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
                     <span className="font-body text-xs" style={{ color: 'var(--text-secondary)' }}>
                       {addr.adresse}
                     </span>
@@ -115,7 +116,7 @@ export default function Addresses() {
 
             {/* WhatsApp */}
             <a
-              href={`https://wa.me/${menuData.restaurant.whatsapp}?text=Bonjour Me Gusto ${active?.ville}, je voudrais commander !`}
+              href={`https://wa.me/${menuData.restaurant.whatsapp}?text=${waText}`}
               target="_blank" rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full mt-6 py-3 rounded-full font-body text-sm font-medium transition-all duration-300 hover:opacity-85"
               style={{ backgroundColor: 'var(--accent)', color: '#fff' }}
@@ -125,12 +126,15 @@ export default function Addresses() {
           </div>
 
           {/* Colonne droite — Map */}
-          <div className="flex-1 lg:ml-10 mt-6 lg:mt-0 relative rounded-2xl overflow-hidden" style={{ border: '1px solid var(--border-color)', minHeight: '420px' }}>
+          <div
+            className="flex-1 lg:ml-10 mt-6 lg:mt-0 relative rounded-2xl overflow-hidden min-h-[320px] lg:min-h-[420px]"
+            style={{ border: '1px solid var(--border-color)' }}
+          >
             <iframe
               key={activeIdx}
               src={LOCATIONS[activeIdx].embed}
-              width="100%" height="100%"
-              style={{ border: 'none', display: 'block', minHeight: '420px', filter: 'grayscale(20%)' }}
+              className="absolute inset-0 w-full h-full"
+              style={{ border: 'none', display: 'block', filter: 'grayscale(20%)' }}
               allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
               title={`Carte Me Gusto ${LOCATIONS[activeIdx].label}`}
             />

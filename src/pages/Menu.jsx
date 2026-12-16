@@ -1,6 +1,8 @@
 // src/pages/Menu.jsx
 import { useState, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
+import menuImg from '../assets/images/menu.png'
+import boxImg from '../assets/images/box.png'
 
 export default function Menu() {
   const [open, setOpen] = useState(null) // 'menu' | 'box' | null
@@ -74,18 +76,18 @@ export default function Menu() {
 
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-24"
+      className="min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-20 md:pt-24 md:pb-24"
       style={{ backgroundColor: 'var(--bg-primary)', position: 'relative' }}
     >
 
       {/* Header */}
-      <div ref={titleRef} className="text-center mb-20">
+      <div ref={titleRef} className="text-center mb-12 md:mb-20">
         <p className="font-mono text-[10px] uppercase tracking-[0.35em] mb-4" style={{ color: 'var(--accent)' }}>
           — Me Gusto
         </p>
         <h1
           className="font-display italic font-bold leading-none mb-4"
-          style={{ color: 'var(--text-primary)', fontSize: 'clamp(3rem, 8vw, 6rem)' }}
+          style={{ color: 'var(--text-primary)', fontSize: 'clamp(2.8rem, 8vw, 6rem)' }}
         >
           Notre <span style={{ color: 'var(--accent)' }}>Carte</span>
         </h1>
@@ -118,7 +120,7 @@ export default function Menu() {
           }}
         >
           <img
-            src="/src/assets/images/box.png"
+            src={boxImg}
             alt="Compose ta box"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
@@ -153,7 +155,7 @@ export default function Menu() {
           }}
         >
           <img
-            src="/src/assets/images/menu.png"
+            src={menuImg}
             alt="Menu"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
@@ -204,6 +206,7 @@ export default function Menu() {
               position: 'relative',
               maxWidth: 480,
               width: '100%',
+              maxHeight: '90vh',
               borderRadius: 24,
               overflow: 'hidden',
               boxShadow: '0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)',
@@ -213,9 +216,9 @@ export default function Menu() {
           >
             <img
               ref={imgRef}
-              src={open === 'menu' ? '/src/assets/images/menu.png' : '/src/assets/images/box.png'}
+              src={open === 'menu' ? menuImg : boxImg}
               alt={open === 'menu' ? 'Menu Me Gusto' : 'Compose ta box'}
-              style={{ width: '100%', display: 'block', borderRadius: 24 }}
+              style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', display: 'block', borderRadius: 24 }}
             />
 
             {/* Bouton fermer */}
@@ -231,6 +234,7 @@ export default function Menu() {
                 fontFamily: 'var(--font-body)', fontSize: 18, lineHeight: 1,
                 backdropFilter: 'blur(8px)',
               }}
+              aria-label="Fermer"
             >
               ×
             </button>

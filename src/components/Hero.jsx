@@ -66,7 +66,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-screen w-full overflow-hidden"
+      className="relative h-[100svh] min-h-[560px] w-full overflow-hidden"
       style={{ backgroundColor: '#0A0705' }}
     >
       <div ref={imageRef} className="absolute inset-0 will-change-transform">
@@ -136,7 +136,7 @@ export default function Hero() {
           className="font-display italic font-bold leading-none mb-6"
           style={{
             color: 'var(--color-cream-dark)',
-            fontSize: 'clamp(4rem, 12vw, 10rem)',
+            fontSize: 'clamp(3.5rem, 12vw, 10rem)',
           }}
         >
           Me <span style={{ color: 'var(--accent)' }}>Gusto</span>
@@ -154,10 +154,10 @@ export default function Hero() {
           </span>
         </p>
 
-        <div ref={ctaRef} className="flex items-center gap-4 flex-wrap justify-center">
+        <div ref={ctaRef} className="flex items-center gap-3 md:gap-4 flex-wrap justify-center">
           <Link
             to="/menu"
-            className="group flex items-center gap-3 px-8 py-4 rounded-full font-body font-medium text-sm transition-all duration-300 hover:-translate-y-1"
+            className="group flex items-center gap-3 px-6 py-3 md:px-8 md:py-4 rounded-full font-body font-medium text-sm transition-all duration-300 hover:-translate-y-1"
             style={{ backgroundColor: 'var(--accent)', color: '#fff' }}
           >
             Voir la carte
@@ -166,7 +166,7 @@ export default function Hero() {
 
           <Link
             to="/contact"
-            className="px-8 py-4 rounded-full font-body text-sm transition-all duration-300"
+            className="px-6 py-3 md:px-8 md:py-4 rounded-full font-body text-sm transition-all duration-300"
             style={{
               border: '1px solid rgba(245,236,215,0.2)',
               color: 'rgba(245,236,215,0.7)',
@@ -186,9 +186,10 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* Indicateur de défilement : caché sur mobile */}
       <div
         ref={scrollHintRef}
-        className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
+        className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2"
       >
         <span
           className="font-mono text-[9px] uppercase tracking-[0.3em]"

@@ -118,8 +118,9 @@ export default function MenuSection() {
   }, [])
 
   useEffect(() => {
-    if (cardsRef.current.length === 0) return
-    gsap.fromTo(cardsRef.current,
+    const els = cardsRef.current.filter(Boolean)
+    if (els.length === 0) return
+    gsap.fromTo(els,
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out' }
     )
@@ -147,7 +148,7 @@ export default function MenuSection() {
               className="font-display italic font-bold leading-none"
               style={{
                 color: 'var(--text-primary)',
-                fontSize: 'clamp(2.5rem, 6vw, 5rem)',
+                fontSize: 'clamp(2.3rem, 6vw, 5rem)',
               }}
             >
               La carte qui<br />
@@ -180,13 +181,10 @@ export default function MenuSection() {
             <div
               key={`${item.id}-${i}`}
               ref={(el) => (cardsRef.current[i] = el)}
-              className="group relative overflow-hidden cursor-pointer"
-              style={{
-                borderTop: '1px solid var(--border-color)',
-                borderLeft: i > 0 ? '1px solid var(--border-color)' : 'none',
-              }}
+              className={`group relative overflow-hidden cursor-pointer border-t md:border-l md:first:border-l-0 ${i > 0 ? 'hidden md:block' : ''}`}
+              style={{ borderColor: 'var(--border-color)' }}
             >
-              <div className="relative h-64 overflow-hidden">
+              <div className="relative h-56 md:h-64 overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.nom}
@@ -198,7 +196,7 @@ export default function MenuSection() {
                 />
               </div>
 
-              <div className="p-6 pb-8">
+              <div className="p-5 pb-8 md:p-6">
                 <div className="flex items-start justify-between mb-3">
                   <h3 className="font-display italic text-xl leading-tight" style={{ color: 'var(--text-primary)' }}>
                     {item.nom}
@@ -213,19 +211,8 @@ export default function MenuSection() {
                 </p>
 
                 <div
-                  className="h-px mb-4 transition-all duration-500 origin-left"
-                  style={{ backgroundColor: 'var(--accent)', opacity: 0.3, transform: 'scaleX(0.3)' }}
-                  ref={(el) => {
-                    if (!el) return
-                    el.closest('.group')?.addEventListener('mouseenter', () => {
-                      el.style.transform = 'scaleX(1)'
-                      el.style.opacity = '0.7'
-                    })
-                    el.closest('.group')?.addEventListener('mouseleave', () => {
-                      el.style.transform = 'scaleX(0.3)'
-                      el.style.opacity = '0.3'
-                    })
-                  }}
+                  className="h-px mb-4 origin-left transition-all duration-500 scale-x-[0.3] opacity-30 group-hover:scale-x-100 group-hover:opacity-70"
+                  style={{ backgroundColor: 'var(--accent)' }}
                 />
 
                 <Link
@@ -244,7 +231,7 @@ export default function MenuSection() {
         <div ref={ctaRef} className="flex justify-center">
           <Link
             to="/menu"
-            className="group flex items-center gap-3 px-10 py-4 rounded-full font-body text-sm font-medium transition-all duration-300"
+            className="group flex items-center gap-3 px-8 py-3.5 md:px-10 md:py-4 rounded-full font-body text-sm font-medium transition-all duration-300"
             style={{ border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}
             onMouseEnter={e => {
               e.currentTarget.style.backgroundColor = 'var(--accent)'
