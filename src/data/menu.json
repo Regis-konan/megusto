@@ -1,0 +1,21 @@
+{
+  "restaurant": {
+    "nom": "Me Gusto",
+    "slogan": "La Pasta Box qui change tout",
+    "whatsapp": "2250714011320",
+    "instagram": "https://www.instagram.com/megusto_ci",
+    "adresses": [
+      { "id": 1, "ville": "Aghien", "adresse": "Aghien, Abidjan", "horaires": "Lun-Sam : 11h - 22h" },
+      { "id": 2, "ville": "Djorogobité", "adresse": "Djorogobité, Abidjan", "horaires": "Lun-Sam : 11h - 22h" },
+      { "id": 3, "ville": "Yopougon", "adresse": "Yopougon, Abidjan", "horaires": "Lun-Sam : 11h - 22h" }
+    ]
+  },
+  "categories": ["Spéciales", "Combos", "Boissons"],
+  "plats": [
+    { "id": 1, "nom": "Pasta Box Poulet Grillé", "categorie": "Spéciales", "prix": 3500, "description": "Pâtes crémeuses, poulet grillé, fromage fondu maison", "image": "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600&q=80" },
+    { "id": 2, "nom": "Pasta Box Nuggets", "categorie": "Spéciales", "prix": 3500, "description": "Pâtes crémeuses, nuggets croustillants, sauce blanche, fromage fondu", "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80" },
+    { "id": 3, "nom": "Pasta Box Jambon", "categorie": "Spéciales", "prix": 3000, "description": "Pâtes crémeuses, jambon tendre, fromage fondu", "image": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=600&q=80" },
+    { "id": 4, "nom": "Combo 2 Box", "categorie": "Combos", "prix": 6000, "description": "2 Pasta Box au choix + 2 boissons", "image": "https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=600&q=80" },
+    { "id": 5, "nom": "Combo Famille", "categorie": "Combos", "prix": 10000, "description": "4 Pasta Box au choix + 4 boissons", "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" }
+  ]
+}
